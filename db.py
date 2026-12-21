@@ -1,11 +1,16 @@
-import psycopg2
+import os
 
-# CẤU HÌNH KẾT NỐI DATABASE
+import psycopg2
+from dotenv import load_dotenv
+
+load_dotenv()  # đọc file .env ở thư mục dự án
+
+# CẤU HÌNH KẾT NỐI DATABASE (đọc từ file .env, không ghi cứng mật khẩu)
 DB_CONFIG = {
-    "host": "localhost",
-    "database": "hotel_demo",       # <-- SỬA LẠI: Tên Database bạn đã tạo trên pgAdmin4 (VD: hotel_db)
-    "user": "postgres",           # <-- Thường mặc định là postgres
-    "password": "123456" # <-- SỬA LẠI: Mật khẩu Postgres bạn đã cài đặt lúc đầu
+    "host": os.getenv("DB_HOST", "localhost"),
+    "database": os.getenv("DB_NAME", "hotel_demo"),
+    "user": os.getenv("DB_USER", "postgres"),
+    "password": os.getenv("DB_PASSWORD"),
 }
 
 def get_db_connection():
