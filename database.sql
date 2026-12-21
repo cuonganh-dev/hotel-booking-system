@@ -63,11 +63,11 @@ CREATE TABLE bookings (
 -- 7. DỮ LIỆU MẪU (SEED DATA)
 -- ==========================================================
 
--- Tài khoản test cho 3 Actor (Mật khẩu chung: 123)
+-- Tài khoản test cho 3 Actor (Mật khẩu chung: 'pbkdf2:sha256:1000000$koM0HNlHFOG9mnaf$77fb7e81610f8b37ed6b87cf82190c1df8672541c730aa44ac5a0e9e0c278f2f')
 INSERT INTO users (email, full_name, role, password_hash) VALUES
-('admin@hotel.com', 'Quản trị viên Hệ thống', 'admin', '123'),
-('khach@gmail.com', 'Nguyễn Văn A', 'customer', '123'),
-('staff@hotel.com', 'Lễ tân Trần Văn B', 'staff', '123');
+('admin@hotel.com', 'Quản trị viên Hệ thống', 'admin', ''pbkdf2:sha256:1000000$koM0HNlHFOG9mnaf$77fb7e81610f8b37ed6b87cf82190c1df8672541c730aa44ac5a0e9e0c278f2f''),
+('khach@gmail.com', 'Nguyễn Văn A', 'customer', ''pbkdf2:sha256:1000000$koM0HNlHFOG9mnaf$77fb7e81610f8b37ed6b87cf82190c1df8672541c730aa44ac5a0e9e0c278f2f''),
+('staff@hotel.com', 'Lễ tân Trần Văn B', 'staff', ''pbkdf2:sha256:1000000$koM0HNlHFOG9mnaf$77fb7e81610f8b37ed6b87cf82190c1df8672541c730aa44ac5a0e9e0c278f2f'');
 
 -- Danh sách Khách sạn
 INSERT INTO hotels (name, address) VALUES

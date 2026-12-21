@@ -4,6 +4,7 @@ import redis
 from flask import Flask, request, jsonify
 from psycopg2 import errors
 from db import get_db_connection
+from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
 
@@ -234,14 +235,15 @@ def login():
     try:
         conn = get_db_connection()
         cur = conn.cursor()
+        # Chỉ tìm theo email, việc so khớp mật khẩu làm bằng check_password_hash
         cur.execute(
-            "SELECT id, email, full_name, role FROM users WHERE email = %s AND password_hash = %s;",
-            (email, password)
+            "SELECT id, email, full_name, role, password_hash FROM users WHERE email = %s;",
+            (email,)
         )
         user = cur.fetchone()
         cur.close()
 
-        if not user:
+        if not user or not check_password_hash(user[4], password):
             return jsonify({"error": "Sai email hoặc mật khẩu!"}), 401
 
         return jsonify({
