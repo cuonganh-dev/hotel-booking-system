@@ -8,11 +8,14 @@ và cách phối hợp làm việc nhóm cho đồ án **DT07 - Hệ thống Qu�
 
 | Thành viên | Vai trò | Phụ trách chính | Thư mục / file riêng |
 |---|---|---|---|
-| Cường | Trưởng nhóm / Phân tích nghiệp vụ / Lập trình CSDL | Đặc tả yêu cầu, quản lý tiến độ (GitHub Projects), cấu trúc CSDL, tầng ứng dụng, tổng hợp báo cáo | `database.sql`, `app.py`, `db.py`, `dashboard.py`, `README.md` |
-| Minh | Thiết kế CSDL | ERD, chuẩn hóa 3NF, tài liệu lược đồ | `docs/ERD.png`, `docs/3NF.md` |
-| Khánh | Lập trình CSDL / DBA | View, function, trigger, procedure, truy vấn phức tạp, kịch bản demo | `db/demo_queries.sql` |
-| Khang | Phát triển ứng dụng | Cài đặt và chạy ứng dụng, kiểm thử API, hướng dẫn cài đặt | `docs/SETUP.md` |
-| Hiền | Hiệu năng, sao lưu, tài liệu | Index, EXPLAIN ANALYZE trước/sau, test backup và restore | `docs/explain/`, `docs/backup.md` |
+| Nhóm trưởng | Trưởng nhóm / Tích hợp / Ứng dụng | Đặc tả yêu cầu, quản lý tiến độ (GitHub Projects), giữ `database.sql` và mã ứng dụng, sửa lỗi phân quyền theo đề xuất, tổng hợp báo cáo, demo chính | `database.sql`, `app.py`, `db.py`, `dashboard.py`, `README.md` |
+| Minh | Thiết kế CSDL (CLO1, CLO2) | Vẽ ERD, chứng minh chuẩn hóa 3NF, giải thích các thuộc tính dẫn xuất (vd `total_price`) | `docs/ERD.png`, `docs/3NF.md` |
+| Khánh | Lập trình CSDL (CLO3) | View, function, trigger, procedure, truy vấn phức tạp, kịch bản demo trigger tính tiền và hủy đơn | `db/demo_queries.sql` |
+| Khang | Ứng dụng và kiểm thử (CLO6) | Cài đặt và chạy ứng dụng, chạy `test_api.py` và `concurrency_test.py`, viết hướng dẫn cài đặt | `docs/SETUP.md` |
+| Hiền | Hiệu năng và sao lưu (CLO4, CLO5) | Sinh dữ liệu lớn, index, `EXPLAIN ANALYZE` trước/sau, thực hiện backup và restore | `docs/explain/`, `docs/backup.md` |
+| Minh Trung | Phân quyền và báo cáo (CLO5, CLO7) | Kiểm tra role và GRANT bằng `SET ROLE`, ghi lại quyền bị từ chối hoặc còn thiếu, làm slide báo cáo từ kết quả của cả nhóm | `db/security_test.sql`, `docs/slide.pptx` |
+
+**Hạn nộp phần việc cá nhân:** 20h tối thứ 3 (22/12/2026). Báo cáo tiến trình giữa kỳ: thứ 4 (23/12/2026).
 
 Mỗi người chỉ tạo và chỉnh sửa file trong phần việc của mình. Nếu phát hiện lỗi ở file của
 người khác, hãy nhắn cho người đó thay vì tự sửa, để tránh xung đột khi gộp code.
@@ -75,12 +78,7 @@ Dùng tiền tố rõ ràng theo chuẩn Conventional Commits để dễ theo d�
 | CLO2 | Chuẩn hóa 3NF, ràng buộc toàn vẹn | Đang thực hiện (đã có exclusion constraint) |
 | CLO3 | View, function, trigger, procedure | Đã có bản đầu, đang bổ sung truy vấn phức tạp |
 | CLO4 | Index, EXPLAIN | Đang thực hiện |
-| CLO5 | Giao dịch, đồng thời, phân quyền, sao lưu | Đã có test đồng thời, role/GRANT, backup; đang kiểm tra lại |
-| CLO6 | Tích hợp ứng dụng (migration, kiểm thử) | Đã có test API; cân nhắc bổ sung migration |
+| CLO5 | Giao dịch, đồng thời, phân quyền, sao lưu | Đã có test đồng thời, role/GRANT, backup và restore; đang kiểm tra và sửa phân quyền |
+| CLO6 | Tích hợp ứng dụng (migration, kiểm thử) | Đã có test API, cấu hình DB qua `.env`, đăng nhập dùng mật khẩu băm; cân nhắc bổ sung migration |
 | CLO7 | Làm việc nhóm, Git, báo cáo | Đang thực hiện |
 
-## 8. Nhật ký đóng góp
-
-Mỗi thành viên ghi lại công việc đã hoàn thành (kèm ngày) vào bảng dưới để phục vụ báo cáo:
-
-| Ngày | Thành viên | Công việc |
