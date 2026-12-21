@@ -8,7 +8,7 @@ và cách phối hợp làm việc nhóm cho đồ án **DT07 - Hệ thống Qu�
 
 | Thành viên | Vai trò | Phụ trách chính | Thư mục / file riêng |
 |---|---|---|---|
-| Nhóm trưởng | Trưởng nhóm / Phân tích nghiệp vụ / Lập trình CSDL | Đặc tả yêu cầu, quản lý tiến độ (GitHub Projects), cấu trúc CSDL, tầng ứng dụng, tổng hợp báo cáo | `database.sql`, `app.py`, `db.py`, `dashboard.py`, `README.md` |
+| Cường | Trưởng nhóm / Phân tích nghiệp vụ / Lập trình CSDL | Đặc tả yêu cầu, quản lý tiến độ (GitHub Projects), cấu trúc CSDL, tầng ứng dụng, tổng hợp báo cáo | `database.sql`, `app.py`, `db.py`, `dashboard.py`, `README.md` |
 | Minh | Thiết kế CSDL | ERD, chuẩn hóa 3NF, tài liệu lược đồ | `docs/ERD.png`, `docs/3NF.md` |
 | Khánh | Lập trình CSDL / DBA | View, function, trigger, procedure, truy vấn phức tạp, kịch bản demo | `db/demo_queries.sql` |
 | Khang | Phát triển ứng dụng | Cài đặt và chạy ứng dụng, kiểm thử API, hướng dẫn cài đặt | `docs/SETUP.md` |
