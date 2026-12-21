@@ -1,44 +1,86 @@
 # Hướng dẫn Đóng góp & Làm việc nhóm (Contributing Guidelines)
 
-Tài liệu quy định quy trình quản lý mã nguồn (Git Flow), quy ước commit và phối hợp làm việc nhóm cho đồ án **Hệ thống Quản lý Đặt phòng Khách sạn**.
+Tài liệu quy định phân công, quy trình quản lý mã nguồn bằng Git/GitHub, quy ước commit
+và cách phối hợp làm việc nhóm cho đồ án **DT07 - Hệ thống Quản lý Đặt phòng Khách sạn**
+(môn Đồ án Cơ sở dữ liệu, University of Transport Technology).
 
-## 1. Quy tắc phân nhánh (Branching Strategy)
-- `main`: Nhánh chính chứa mã nguồn ổn định, đã kiểm thử, sẵn sàng để demo và nộp báo cáo. Không push trực tiếp code chưa kiểm tra lên nhánh này.
-- `feature/<ten-tinh-nang>`: Tạo nhánh mới khi phát triển tính năng mới (Ví dụ: `feature/database-rbac`, `feature/streamlit-dashboard`).
-- `fix/<ten-loi>`: Tạo nhánh mới khi sửa lỗi (Ví dụ: `fix/booking-overlap`, `fix/admin-permission`).
-- `docs/<noi-dung>`: Tạo nhánh khi cập nhật tài liệu, báo cáo hoặc hướng dẫn (Ví dụ: `docs/update-readme`).
+## 1. Phân công vai trò
 
-## 2. Quy ước viết Commit Message
-Sử dụng tiền tố rõ ràng theo chuẩn Conventional Commits để dễ theo dõi lịch sử thay đổi:
+| Thành viên | Vai trò | Phụ trách chính | Thư mục / file riêng |
+|---|---|---|---|
+| Nhóm trưởng | Trưởng nhóm / Phân tích nghiệp vụ / Lập trình CSDL | Đặc tả yêu cầu, quản lý tiến độ (GitHub Projects), cấu trúc CSDL, tầng ứng dụng, tổng hợp báo cáo | `database.sql`, `app.py`, `db.py`, `dashboard.py`, `README.md` |
+| Minh | Thiết kế CSDL | ERD, chuẩn hóa 3NF, tài liệu lược đồ | `docs/ERD.png`, `docs/3NF.md` |
+| Khánh | Lập trình CSDL / DBA | View, function, trigger, procedure, truy vấn phức tạp, kịch bản demo | `db/demo_queries.sql` |
+| Khang | Phát triển ứng dụng | Cài đặt và chạy ứng dụng, kiểm thử API, hướng dẫn cài đặt | `docs/SETUP.md` |
+| Hiền | Hiệu năng, sao lưu, tài liệu | Index, EXPLAIN ANALYZE trước/sau, test backup và restore | `docs/explain/`, `docs/backup.md` |
+
+Mỗi người chỉ tạo và chỉnh sửa file trong phần việc của mình. Nếu phát hiện lỗi ở file của
+người khác, hãy nhắn cho người đó thay vì tự sửa, để tránh xung đột khi gộp code.
+
+**Quy tắc chung:** vì vấn đáp hỏi từng cá nhân, mọi thành viên phải tự viết được SQL và hiểu
+toàn bộ lược đồ, kể cả phần của người khác. Cả nhóm tập hỏi đáp chéo trước buổi bảo vệ.
+
+## 2. Công nghệ
+
+- CSDL: PostgreSQL (extension `btree_gist`) + Redis (Cache-Aside, tự xóa cache khi dữ liệu thay đổi).
+- Ứng dụng: Python, Flask, psycopg2, Streamlit (dashboard).
+- Ràng buộc chống trùng lịch: `EXCLUDE USING gist` trên (`room_id`, `stay_dates`).
+
+## 3. Cài đặt môi trường cho thành viên mới
+
+1. Cài GitHub Desktop, đăng nhập và clone repository của nhóm.
+2. Tạo môi trường ảo và cài thư viện: `pip install -r requirements.txt`.
+3. Tạo file `.env` bằng cách sao chép `.env.example`, rồi điền mật khẩu PostgreSQL **của máy bạn**.
+   File `.env` chứa mật khẩu nên **tuyệt đối không commit** (đã có trong `.gitignore`).
+4. Tạo database và chạy `database.sql` trên máy mình.
+5. Bật Redis (`redis-server.exe`) rồi chạy `python app.py`.
+
+## 4. Quy trình làm việc với Git (dành cho người mới)
+
+Giai đoạn hiện tại, cả nhóm làm trực tiếp trên nhánh `main` bằng GitHub Desktop:
+
+1. Mở GitHub Desktop, bấm **Fetch origin / Pull origin** để lấy bản mới nhất **trước khi làm**.
+2. Tạo hoặc sửa file trong phần việc của mình.
+3. Quay lại GitHub Desktop, tick các file cần nộp, gõ lời nhắn theo quy ước ở mục 5, bấm **Commit to main**.
+4. Bấm **Push origin** để đẩy lên GitHub.
+5. Nếu báo conflict hoặc lỗi lạ, **dừng lại và nhắn nhóm trưởng**, không tự xử lý.
+
+Nhánh `baseline-giua-ky` là bản lưu dự phòng của mốc giữa kỳ, không chỉnh sửa nhánh này.
+
+Sau giữa kỳ, khi cả nhóm đã quen Git, nhóm sẽ chuyển sang quy trình có nhánh riêng:
+`feature/<ten-tinh-nang>`, `fix/<ten-loi>`, `docs/<noi-dung>`, rồi tạo Pull Request vào `main`.
+
+## 5. Quy ước viết Commit Message
+
+Dùng tiền tố rõ ràng theo chuẩn Conventional Commits để dễ theo dõi lịch sử thay đổi:
+
 - `feat:` Thêm tính năng mới (VD: `feat: add hotel_admin_role and RBAC grants`)
 - `fix:` Sửa lỗi chương trình hoặc CSDL (VD: `fix: prevent admin from creating direct bookings`)
-- `docs:` Cập nhật tài liệu, README, CONTRIBUTING (VD: `docs: add installation guide in README.md`)
+- `docs:` Cập nhật tài liệu, README, CONTRIBUTING (VD: `docs: add ERD and 3NF analysis`)
 - `test:` Thêm hoặc cập nhật kịch bản kiểm thử (VD: `test: add concurrency booking test script`)
-- `chore:` Cập nhật cấu hình, thư viện, `.gitignore` (VD: `chore: add .gitignore to exclude venv`)
+- `chore:` Cập nhật cấu hình, thư viện, `.gitignore` (VD: `chore: move DB config to .env`)
 
-## 3. Quy trình đóng góp mã nguồn
-1. Cập nhật phiên bản mới nhất từ nhánh `main`:
-   ```bash
-   git checkout main
-   git pull origin main
-   ```
-2. Tạo nhánh làm việc mới cho nhiệm vụ được giao:
-   ```bash
-   git checkout -b feature/ten-tinh-nang
-   ```
-3. Thực hiện thay đổi, kiểm thử cục bộ và commit với thông điệp rõ ràng:
-   ```bash
-   git add .
-   git commit -m "feat: mô tả ngắn gọn thay đổi"
-   ```
-4. Đẩy nhánh lên GitHub:
-   ```bash
-   git push origin feature/ten-tinh-nang
-   ```
-5. Tạo **Pull Request (PR)** vào nhánh `main` trên GitHub để kiểm duyệt trước khi gộp code (merge).
+## 6. Checklist trước khi push
 
-## 4. Checklist trước khi tạo Pull Request
-- [ ] Mã nguồn chạy không phát sinh lỗi khi khởi động `app.py` và `dashboard.py`.
-- [ ] Các thay đổi về cấu trúc CSDL đã được cập nhật đồng bộ vào file `database.sql`.
-- [ ] Không đẩy các file rác hoặc môi trường ảo (`venv/`, `__pycache__/`) lên repository.
+- [ ] Mã nguồn chạy không lỗi khi khởi động `app.py` và `dashboard.py`.
+- [ ] Mọi thay đổi cấu trúc CSDL đã được cập nhật vào `database.sql`.
+- [ ] Không có file nhạy cảm hoặc file rác trong danh sách commit: `.env`, `venv/`, `__pycache__/`, file zip Redis.
 - [ ] Đã kiểm thử lại tính năng liên quan (đặt phòng, chống trùng lịch, phân quyền).
+
+## 7. Tiến độ theo chuẩn đầu ra (CLO)
+
+| CLO | Nội dung | Trạng thái |
+|---|---|---|
+| CLO1 | Phân tích yêu cầu, ERD | Đang thực hiện |
+| CLO2 | Chuẩn hóa 3NF, ràng buộc toàn vẹn | Đang thực hiện (đã có exclusion constraint) |
+| CLO3 | View, function, trigger, procedure | Đã có bản đầu, đang bổ sung truy vấn phức tạp |
+| CLO4 | Index, EXPLAIN | Đang thực hiện |
+| CLO5 | Giao dịch, đồng thời, phân quyền, sao lưu | Đã có test đồng thời, role/GRANT, backup; đang kiểm tra lại |
+| CLO6 | Tích hợp ứng dụng (migration, kiểm thử) | Đã có test API; cân nhắc bổ sung migration |
+| CLO7 | Làm việc nhóm, Git, báo cáo | Đang thực hiện |
+
+## 8. Nhật ký đóng góp
+
+Mỗi thành viên ghi lại công việc đã hoàn thành (kèm ngày) vào bảng dưới để phục vụ báo cáo:
+
+| Ngày | Thành viên | Công việc |
