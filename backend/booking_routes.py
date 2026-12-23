@@ -26,6 +26,8 @@ def create_booking():
 
     if not all([user_id, room_id, check_in, check_out]):
         return jsonify({"error": "Vui lòng nhập đủ user_id, room_id, check_in, check_out!"}), 400
+    if check_in >= check_out:
+        return jsonify({"error": "Ngày trả phòng phải sau ngày nhận phòng!"}), 400
 
     conn = None
     try:
@@ -71,7 +73,7 @@ def create_booking():
             conn.close()
 
 
-# 5. Khách tự hủy đơn của mình (qua procedure SECURITY DEFINER, khóa theo session)
+# 5. Khách tự hủy đơn của mình (qua procedure sp_customer_cancel_booking, user_id lấy từ session)
 @booking_bp.route('/api/bookings/<int:booking_id>/cancel', methods=['POST'])
 def customer_cancel_booking(booking_id):
     uid = session.get('user_id')

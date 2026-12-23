@@ -55,8 +55,8 @@ Mỗi người chỉ tạo và chỉnh sửa file trong phần việc của mìn
 │   ├── explain/              # Hiền
 │   ├── backup.md             # Hiền
 │   └── slide.pptx            # Minh Trung
-├── test_api.py               # kiểm thử API (chưa hỗ trợ đăng nhập)
-├── concurrency_test.py       # kiểm thử đặt phòng đồng thời (chưa hỗ trợ đăng nhập)
+├── test_api.py               # kiểm thử API
+├── concurrency_test.py       # kiểm thử đặt phòng đồng thời
 ├── backup_hotel.backup       # file sao lưu CSDL
 ├── hotel_demo_backup.dump    # file sao lưu CSDL
 ├── requirements.txt
@@ -131,5 +131,5 @@ Dùng tiền tố rõ ràng theo chuẩn Conventional Commits để dễ theo d�
 | CLO3 | View, function, trigger, procedure | Đã có view, function, trigger, procedure và 5 truy vấn phức tạp; cần đổi ngày trong kịch bản demo sang ngày tương lai để chạy được với `bo_sung_session_auth.sql` |
 | CLO4 | Index, EXPLAIN | Đã có index, script sinh dữ liệu và benchmark; cần điền số đo và ảnh EXPLAIN |
 | CLO5 | Giao dịch, đồng thời, phân quyền, sao lưu | Đã có test đồng thời, role/GRANT, file backup và hướng dẫn restore; cần sửa tên role trong `security_test.sql` và điền kết quả restore |
-| CLO6 | Tích hợp ứng dụng (migration, kiểm thử) | Đã có đăng nhập session, mật khẩu băm, tách `backend/` và `frontend/`, cấu hình DB qua `.env`; cần thêm đăng nhập vào `test_api.py` và `concurrency_test.py`, viết `docs/SETUP.md`, cân nhắc bổ sung migration |
+| CLO6 | Tích hợp ứng dụng (migration, kiểm thử) | Đã có đăng nhập session, mật khẩu băm, tách `backend/` và `frontend/`, cấu hình DB qua `.env`, `test_api.py` và `concurrency_test.py` có đăng nhập; cần viết `docs/SETUP.md`, cân nhắc bổ sung migration |
 | CLO7 | Làm việc nhóm, Git, báo cáo | Đã có phân công, quy trình Git và slide bản đầu; cần chèn ảnh minh chứng và rà lại nội dung slide |
