@@ -22,7 +22,9 @@
 ├── .env.example               # Mẫu cấu hình kết nối PostgreSQL (không commit .env)
 ├── db/
 │   ├── database.sql           # Script đầy đủ: 11 bảng, ràng buộc, trigger, procedure, view, index, role, dữ liệu mẫu
-│   └── backups/               # Thư mục lưu file sao lưu CSDL (pg_dump)
+│   ├── demo_queries.sql       # Kịch bản demo 6 truy vấn phức tạp + kiểm chứng function/trigger/procedure (CLO3)
+│   ├── security_test.sql      # Kiểm thử phân quyền RBAC 3 role bằng SET LOCAL ROLE (CLO5)
+│   └── backups/               # File sao lưu chuẩn (hotel_demo_11bang.backup)
 ├── backend/
 │   ├── app.py                 # Khởi tạo Flask app & gắn 5 blueprints
 │   ├── db.py                  # Kết nối PostgreSQL đọc từ .env
@@ -48,8 +50,13 @@
 │   ├── test_api.py            # Kiểm thử API đầy đủ (đặt trùng, nối tiếp, thanh toán, bảo trì)
 │   └── concurrency_test.py    # Kiểm thử 10 luồng đồng thời
 └── docs/
-    ├── ERD_mo_rong.png        # Sơ đồ ERD 11 bảng
-    └── explain/               # Thư mục lưu kết quả EXPLAIN ANALYZE
+    ├── ERD_mo_rong.png        # Sơ đồ ERD 11 bảng tiếng Việt (CLO1)
+    ├── DAC_TA_YEU_CAU.md      # Đặc tả yêu cầu & Use Cases (CLO1)
+    ├── 3NF.md                 # Chứng minh chuẩn hóa 3NF & chính sách snapshot (CLO2)
+    ├── backup.md              # Hướng dẫn & kết quả test pg_restore thật (CLO5)
+    ├── SETUP.md               # Hướng dẫn cài đặt Windows & kết quả test API (CLO6)
+    ├── BAO_CAO.md             # Báo cáo kỹ thuật tổng hợp CLO1–CLO7
+    └── explain/               # Script sinh 50.000 dòng, EXPLAIN before/after thật & README (CLO4)
 ```
 
 ## 11 bảng dữ liệu (tiếng Việt không dấu)

@@ -15,11 +15,11 @@ Tài liệu quy định phân công, quy trình quản lý mã nguồn bằng Gi
 
 ## 2. Cấu trúc thư mục chuẩn (sau refactor 11 bảng tiếng Việt không dấu)
 
-- `db/`: `database.sql` (đầy đủ 11 bảng + function + trigger + procedure + view + index + 3 role + dữ liệu mẫu), `them_khach_san.sql`, `backups/`.
+- `db/`: `database.sql` (đầy đủ 11 bảng + function + trigger + procedure + view + index + 3 role + dữ liệu mẫu), `demo_queries.sql`, `security_test.sql`, `backups/hotel_demo_11bang.backup`.
 - `backend/`: `app.py`, `db.py`, `cache.py`, `auth_helpers.py`, `auth_routes.py`, `room_routes.py`, `booking_routes.py`, `catalog_routes.py`, `billing_routes.py`.
 - `frontend/`: `dashboard.py`, `api_client.py`, `queries.py`, `sidebar.py`, `tab_rooms.py`, `tab_my_bookings.py`, `tab_manage.py`, `tab_extensions.py`, `tab_stats.py`, `tab_race_test.py`.
 - `tests/`: `test_api.py`, `concurrency_test.py`.
-- `docs/`: `ERD_mo_rong.png`, `explain/`.
+- `docs/`: `ERD_mo_rong.png`, `DAC_TA_YEU_CAU.md`, `3NF.md`, `backup.md`, `SETUP.md`, `BAO_CAO.md`, `explain/` (`generate_data.sql`, `benchmark_before.sql`, `benchmark_after.sql`, `before.txt`, `after.txt`, `README.md`).
 - Thư mục gốc giữ gọn: `app.py`, `dashboard.py`, `run.bat`, `requirements.txt`, `.env.example`, `README.md`, `CONTRIBUTING.md`.
 
 ## 3. Ánh xạ 11 bảng & 3 tác nhân

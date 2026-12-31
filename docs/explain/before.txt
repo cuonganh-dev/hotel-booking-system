@@ -1,0 +1,61 @@
+DROP INDEX
+DROP INDEX
+DROP INDEX
+DROP INDEX
+ANALYZE
+=== [BEFORE Q1] Lich su don theo nguoi_dung_id va trang_thai ===
+                                                QUERY PLAN                                                 
+-----------------------------------------------------------------------------------------------------------
+ Seq Scan on dat_phong  (cost=0.00..1261.09 rows=70 width=38) (actual time=1.648..1.648 rows=0.00 loops=1)
+   Filter: ((nguoi_dung_id = 42) AND ((trang_thai)::text = 'da_xac_nhan'::text))
+   Rows Removed by Filter: 50006
+   Buffers: shared hit=511
+ Planning:
+   Buffers: shared hit=59
+ Planning Time: 0.644 ms
+ Execution Time: 1.666 ms
+(8 rows)
+
+=== [BEFORE Q2] Loc phong theo khach_san_id va loai_phong ===
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Seq Scan on phong  (cost=0.00..5.18 rows=18 width=13) (actual time=0.015..0.040 rows=17.00 loops=1)
+   Filter: ((khach_san_id = 1) AND ((loai_phong)::text = 'cao_cap'::text))
+   Rows Removed by Filter: 195
+   Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=21
+ Planning Time: 0.203 ms
+ Execution Time: 0.057 ms
+(8 rows)
+
+=== [BEFORE Q3] Tra cuu thanh toan theo dat_phong_id ===
+                                                QUERY PLAN                                                 
+-----------------------------------------------------------------------------------------------------------
+ Seq Scan on thanh_toan  (cost=0.00..1064.05 rows=1 width=38) (actual time=0.721..2.403 rows=1.00 loops=1)
+   Filter: (dat_phong_id = 25000)
+   Rows Removed by Filter: 50003
+   Buffers: shared hit=439
+ Planning:
+   Buffers: shared hit=28
+ Planning Time: 0.517 ms
+ Execution Time: 2.414 ms
+(8 rows)
+
+=== [BEFORE Q4] Tra cuu lich su trang thai theo dat_phong_id ===
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1037.09..1037.09 rows=1 width=110) (actual time=1.272..1.272 rows=1.00 loops=1)
+   Sort Key: thoi_gian_doi DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=412
+   ->  Seq Scan on lich_su_trang_thai  (cost=0.00..1037.08 rows=1 width=110) (actual time=0.636..1.261 rows=1.00 loops=1)
+         Filter: (dat_phong_id = 25000)
+         Rows Removed by Filter: 50005
+         Buffers: shared hit=412
+ Planning:
+   Buffers: shared hit=47
+ Planning Time: 0.091 ms
+ Execution Time: 1.282 ms
+(12 rows)
+

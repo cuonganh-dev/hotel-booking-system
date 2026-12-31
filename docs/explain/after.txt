@@ -1,0 +1,60 @@
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+=== [AFTER Q1] Lich su don theo nguoi_dung_id va trang_thai ===
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on dat_phong  (cost=5.01..198.90 rows=70 width=38) (actual time=0.033..0.034 rows=0.00 loops=1)
+   Recheck Cond: ((nguoi_dung_id = 42) AND ((trang_thai)::text = 'da_xac_nhan'::text))
+   Buffers: shared read=2
+   ->  Bitmap Index Scan on idx_dat_phong_nguoi_dung_trang_thai  (cost=0.00..4.99 rows=70 width=0) (actual time=0.028..0.028 rows=0.00 loops=1)
+         Index Cond: ((nguoi_dung_id = 42) AND ((trang_thai)::text = 'da_xac_nhan'::text))
+         Index Searches: 1
+         Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=57 read=1
+ Planning Time: 0.714 ms
+ Execution Time: 0.054 ms
+(11 rows)
+
+=== [AFTER Q2] Loc phong theo khach_san_id va loai_phong ===
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Seq Scan on phong  (cost=0.00..5.18 rows=18 width=13) (actual time=0.007..0.015 rows=17.00 loops=1)
+   Filter: ((khach_san_id = 1) AND ((loai_phong)::text = 'cao_cap'::text))
+   Rows Removed by Filter: 195
+   Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=19 read=1
+ Planning Time: 0.093 ms
+ Execution Time: 0.022 ms
+(8 rows)
+
+=== [AFTER Q3] Tra cuu thanh toan theo dat_phong_id ===
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_thanh_toan_dat_phong on thanh_toan  (cost=0.29..8.31 rows=1 width=38) (actual time=0.028..0.028 rows=1.00 loops=1)
+   Index Cond: (dat_phong_id = 25000)
+   Index Searches: 1
+   Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=28 read=1
+ Planning Time: 0.474 ms
+ Execution Time: 0.038 ms
+(8 rows)
+
+=== [AFTER Q4] Tra cuu lich su trang thai theo dat_phong_id ===
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_lich_su_dat_phong on lich_su_trang_thai  (cost=0.29..8.31 rows=1 width=110) (actual time=0.026..0.026 rows=1.00 loops=1)
+   Index Cond: (dat_phong_id = 25000)
+   Index Searches: 1
+   Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=47 read=1
+ Planning Time: 0.109 ms
+ Execution Time: 0.032 ms
+(8 rows)
+
