@@ -1,131 +1,119 @@
 **Sinh viên thực hiện:** Phạm Mạnh Cường - Lớp 75DCHT21
 
-# Hệ Thống Quản Lý Đặt Phòng Khách Sạn (Hotel Booking Management System)
+# Hệ Thống Quản Lý Đặt Phòng Khách Sạn (DT07)
 
-Đồ án môn học **Cơ sở dữ liệu** (DT07), xây dựng trên **PostgreSQL 19**, Backend **Flask**, giao diện **Streamlit**, **Redis** làm cache.
+Đồ án môn học **Cơ sở dữ liệu (DT07)**, xây dựng trên **PostgreSQL 19** (**11 bảng tiếng Việt không dấu**, `btree_gist`, Exclusion Constraint, Partial Unique Index, Trigger, Stored Procedure, View, RBAC), Backend **Flask REST API**, bộ nhớ đệm **Redis** và giao diện **Streamlit**.
 
 ## Công nghệ sử dụng
 
-- **Cơ sở dữ liệu:** PostgreSQL 19 (`btree_gist`, Exclusion Constraint, View, Function, Trigger, Stored Procedure, B-Tree Index, RBAC).
-- **Backend:** Python (Flask REST API, `psycopg2-binary`), đăng nhập bằng session.
-- **Frontend:** Streamlit (`dashboard.py`).
+- **Cơ sở dữ liệu (`db/`):** PostgreSQL 19 (`btree_gist`, `DATERANGE`, Exclusion Constraint, Partial Unique Index, Function, Trigger, Stored Procedure, View, B-Tree Index, RBAC).
+- **Backend (`backend/`):** Python Flask REST API (`psycopg2-binary`, 5 Blueprints, Flask Session Auth, mật khẩu băm `pbkdf2:sha256`, Redis Cache-Aside).
+- **Frontend (`frontend/`):** Streamlit (`dashboard.py`, biểu đồ Altair).
+- **Kiểm thử (`tests/`):** `test_api.py`, `concurrency_test.py`.
 
 ## Cấu trúc thư mục
 
-- `database.sql`: tạo bảng, ràng buộc, View, Function, Trigger, Procedure, Index, phân quyền và dữ liệu mẫu.
-- `bo_sung_session_auth.sql`: trigger chặn ngày quá khứ, chặn hủy muộn và thủ tục khách hủy đơn.
-- `backup_hotel.backup`: file sao lưu định dạng Custom (`pg_dump`).
-- `db.py`: kết nối PostgreSQL.
-- `app.py`: điểm khởi động REST API, code nằm trong `backend/`.
-- `dashboard.py`: điểm khởi động giao diện theo vai trò `admin`, `staff`, `customer`, code nằm trong `frontend/`.
-- `db/them_khach_san.sql`: thêm 2 khách sạn mẫu (không bắt buộc).
-- `concurrency_test.py`, `test_api.py`: script kiểm thử, cần chạy `app.py` trước.
-- `requirements.txt`: thư viện Python.
-
-## Tính năng và chuẩn đầu ra (CLO1 - CLO7)
-
-- **Chống đặt trùng phòng:** Exclusion Constraint kết hợp `btree_gist`, kể cả khi nhiều người đặt đồng thời.
-- **Thành phần CSDL nâng cao:**
-  - View `v_hotel_revenue`: báo cáo doanh thu theo khách sạn.
-  - Function `fn_calculate_booking_price` và Trigger `before_booking_save`: tự tính tổng tiền.
-  - Stored Procedure `sp_cancel_booking`, `sp_customer_cancel_booking`: hủy đơn an toàn.
-  - Trigger `before_booking_check_dates`, `before_booking_cancel_check`: chặn ngày quá khứ và hủy muộn.
-  - B-Tree Index `idx_bookings_user_status`, `idx_rooms_hotel_type`.
-- **Phân quyền trong CSDL (RBAC):** `hotel_admin_role`, `hotel_staff_role`, `hotel_customer_role`.
-- **Phân quyền trong ứng dụng:** API kiểm tra vai trò theo session đăng nhập.
-- **Sao lưu và phục hồi:** `pg_dump`, `pg_restore`.
-
-## 1. Cần cài trước
-
-- Python 3
-- PostgreSQL và pgAdmin 4
-- Redis cho Windows (không bắt buộc, thiếu Redis app vẫn chạy nhưng không có cache)
-
-## 2. Tạo database (chỉ làm một lần)
-
-1. Trong pgAdmin, chuột phải **Databases** > **Create** > **Database**, đặt tên `hotel_demo`.
-2. Chuột phải `hotel_demo` > **Query Tool**.
-3. Mở `database.sql` rồi bấm **F5**.
-4. Mở `bo_sung_session_auth.sql` rồi bấm **F5**.
-
-Không chạy lại `database.sql` trên database đã có dữ liệu, sẽ báo lỗi trùng.
-
-Cách khác: phục hồi từ file sao lưu vào database trống, rồi vẫn chạy `bo_sung_session_auth.sql` (bước 4):
-
-```
-pg_restore -U postgres -d hotel_demo backup_hotel.backup
+```text
+.
+├── app.py                     # Điểm khởi động Flask API (gọi backend/app.py)
+├── dashboard.py               # Điểm khởi động giao diện Streamlit (gọi frontend/dashboard.py)
+├── run.bat                    # Chạy nhanh Redis + Streamlit + Flask trên Windows
+├── requirements.txt
+├── .env.example               # Mẫu cấu hình kết nối PostgreSQL (không commit .env)
+├── db/
+│   ├── database.sql           # Script đầy đủ: 11 bảng, ràng buộc, trigger, procedure, view, index, role, dữ liệu mẫu
+│   └── backups/               # Thư mục lưu file sao lưu CSDL (pg_dump)
+├── backend/
+│   ├── app.py                 # Khởi tạo Flask app & gắn 5 blueprints
+│   ├── db.py                  # Kết nối PostgreSQL đọc từ .env
+│   ├── cache.py               # Redis Cache-Aside & xóa cache (phong_trong:*, dat_phong:*)
+│   ├── auth_helpers.py        # Quản lý session & kiểm tra phân quyền 3 vai trò
+│   ├── auth_routes.py         # /api/dang-nhap, /api/dang-xuat, /api/toi
+│   ├── room_routes.py         # /api/phong/trong (loại trừ dat_phong & bao_tri_phong)
+│   ├── booking_routes.py      # /api/dat-phong, /huy, /trang-thai
+│   ├── catalog_routes.py      # /api/khach-san, /tien-nghi, /dich-vu, /bao-tri
+│   └── billing_routes.py      # /chi-tiet, /dich-vu, /thanh-toan
+├── frontend/
+│   ├── dashboard.py           # Khung giao diện chính & điều hướng theo vai trò
+│   ├── api_client.py          # Dùng chung st.session_state.http giữ cookie đăng nhập
+│   ├── queries.py             # Đọc dữ liệu PostgreSQL thành DataFrame pandas
+│   ├── sidebar.py             # Đăng nhập / đăng xuất
+│   ├── tab_rooms.py           # Danh sách phòng trống (kèm tiện nghi) & đặt phòng
+│   ├── tab_my_bookings.py     # Đơn đặt của tôi (khach_hang)
+│   ├── tab_manage.py          # Quản lý đặt phòng (nhan_vien, quan_tri)
+│   ├── tab_extensions.py      # Dịch vụ, thanh toán, lịch sử trạng thái & bảo trì phòng
+│   ├── tab_stats.py           # Dashboard thống kê Altair (quan_tri)
+│   └── tab_race_test.py       # Mô phỏng 10 luồng đặt trùng phòng (quan_tri)
+├── tests/
+│   ├── test_api.py            # Kiểm thử API đầy đủ (đặt trùng, nối tiếp, thanh toán, bảo trì)
+│   └── concurrency_test.py    # Kiểm thử 10 luồng đồng thời
+└── docs/
+    ├── ERD_mo_rong.png        # Sơ đồ ERD 11 bảng
+    └── explain/               # Thư mục lưu kết quả EXPLAIN ANALYZE
 ```
 
-## 3. Tạo file cấu hình `.env`
+## 11 bảng dữ liệu (tiếng Việt không dấu)
 
-Chép `.env.example` thành `.env` trong thư mục dự án, rồi điền:
+`nguoi_dung`, `khach_san`, `phong`, `dat_phong`, `tien_nghi`, `phong_tien_nghi`, `dich_vu`, `chi_tiet_dich_vu`, `thanh_toan`, `bao_tri_phong`, `lich_su_trang_thai`.
 
+## Điểm nhấn kỹ thuật CSDL
+
+- **Chống đặt trùng lịch:** `CONSTRAINT khong_trung_lich_dat_phong EXCLUDE USING gist (phong_id WITH =, khoang_thoi_gian WITH &&) WHERE (trang_thai <> 'da_huy')`.
+- **Chống trùng lịch bảo trì & đặt phòng:** `CONSTRAINT khong_trung_lich_bao_tri` trên `bao_tri_phong` cùng trigger 2 chiều `trg_bao_tri_vs_dat_phong` và `trg_dat_phong_vs_bao_tri` (`ERRCODE '23P01'`).
+- **Chống thanh toán trùng:** Partial unique index `uq_thanh_toan_mot_lan_da_tra` trên `thanh_toan (dat_phong_id) WHERE (trang_thai = 'da_thanh_toan')`.
+- **Tự động ghi lịch sử & tính tiền:** Trigger `before_dat_phong_tinh_tien`, `before_dat_phong_kiem_tra_ngay`, `before_dat_phong_chan_huy_muon`, `after_dat_phong_ghi_lich_su`.
+- **Stored Procedure & View:** `sp_huy_dat_phong`, `sp_khach_huy_dat_phong` (`FOR UPDATE`), `fn_tinh_tien_dat_phong`, `v_doanh_thu_khach_san`.
+- **Phân quyền 3 role PostgreSQL:** `role_khach_hang`, `role_nhan_vien` (ẩn cột `mat_khau_bam`), `role_quan_tri`.
+
+## Cài đặt & chạy hệ thống
+
+### 1. Nạp CSDL (chỉ cần chạy 1 file duy nhất)
+
+```powershell
+psql -U postgres -d hotel_demo -f db/database.sql
 ```
+
+*(Hoặc mở `db/database.sql` trong pgAdmin 4 Query Tool của database `hotel_demo` rồi nhấn **F5**.)*
+
+### 2. Cấu hình `.env`
+
+Chép `.env.example` thành `.env` và điền mật khẩu PostgreSQL của máy bạn:
+
+```env
 DB_HOST=localhost
 DB_NAME=hotel_demo
 DB_USER=postgres
 DB_PASSWORD=mat_khau_postgres_cua_ban
 ```
 
-Không commit file `.env` lên GitHub.
+### 3. Khởi động
 
-## 4. Cài thư viện (chỉ làm một lần)
-
-Mở PowerShell tại thư mục dự án:
-
-```
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-## 5. Chạy hệ thống
-
-Mở 3 terminal tại thư mục dự án, giữ cả 3 cửa sổ mở. Terminal 2 và 3 cần có chữ `(venv)`.
-
-Terminal 1, Redis:
-
-```
+```powershell
+# Cửa sổ 1 (tùy chọn): Redis
 .\Redis-x64-5.0.14.1\redis-server.exe
-```
 
-Thấy `Ready to accept connections` là được.
-
-Terminal 2, API:
-
-```
-$env:FLASK_SECRET_KEY="doi-thanh-chuoi-bi-mat-cua-ban"
+# Cửa sổ 2: Flask API (cổng 5000)
+.\venv\Scripts\Activate.ps1
 python app.py
-```
 
-Thấy `Running on http://127.0.0.1:5000` là được.
-
-Terminal 3, giao diện:
-
-```
+# Cửa sổ 3: Streamlit UI (cổng 8501)
+.\venv\Scripts\Activate.ps1
 streamlit run dashboard.py
 ```
 
-Trình duyệt mở `http://localhost:8501`.
+Hoặc chạy nhanh cả 3 dịch vụ bằng `run.bat`.
 
-## 6. Phân quyền
+### 4. Chạy kiểm thử (khi `app.py` đang bật)
 
-| Vai trò | Tài khoản mẫu | Được làm |
+```powershell
+python tests/test_api.py
+python tests/concurrency_test.py
+```
+
+## Tài khoản mẫu (3 tác nhân, mật khẩu chung: `123`)
+
+| Vai trò | Email | Quyền chính |
 |---|---|---|
-| Khách chưa đăng nhập | | Xem phòng trống |
-| `customer` | `khach@gmail.com` | Đặt phòng, xem và hủy đơn của mình |
-| `staff` | `staff@hotel.com` | Đặt hộ khách, xác nhận hoặc hủy đơn |
-| `admin` | xem bảng `users` | Quản lý đơn, thống kê, test tranh chấp |
-
-Đơn đã đến hoặc qua ngày nhận phòng thì không hủy được.
-
-## 7. Dừng hệ thống
-
-Bấm `Ctrl+C` ở từng terminal.
-
-## Giới hạn đã biết
-
-- Ứng dụng kết nối CSDL bằng một tài khoản trong `.env`, nên quyền của người dùng web do API kiểm tra, không phải do các role CSDL.
-- `test_api.py` và `concurrency_test.py` tạo đơn thật trong CSDL. Muốn chạy lại thì hủy các đơn đó hoặc đổi ngày trong script.
-- Đổi vai trò của một tài khoản chỉ có hiệu lực sau khi người đó đăng nhập lại.
-- Không đặt `FLASK_SECRET_KEY` thì mỗi lần khởi động lại API sẽ phải đăng nhập lại.
+| `quan_tri` | `admin@hotel.com` | Quản lý đơn, dịch vụ, thanh toán, bảo trì, thống kê, test tranh chấp |
+| `nhan_vien` | `staff@hotel.com` | Đặt hộ khách, duyệt/hủy đơn, xác nhận thanh toán, tạo lịch bảo trì |
+| `khach_hang` | `khach@gmail.com` | Đặt phòng, tự hủy đơn mình, thêm dịch vụ, tạo yêu cầu thanh toán `cho_xu_ly` |
