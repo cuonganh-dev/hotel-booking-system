@@ -1,4 +1,3 @@
-**Sinh viên thực hiện:** Phạm Mạnh Cường - Lớp 75DCHT21
 
 # Hệ Thống Quản Lý Đặt Phòng Khách Sạn (DT07)
 
